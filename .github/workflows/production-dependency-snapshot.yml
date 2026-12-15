@@ -1,0 +1,51 @@
+name: Submit production dependency snapshot
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  submit-production-inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configure restricted SSH key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.HALOPY_PRODUCTION_SSH_KEY }}
+        run: |
+          if [ -z "$SSH_PRIVATE_KEY" ]; then
+            echo "::error::Set the HALOPY_PRODUCTION_SSH_KEY repository secret."
+            exit 1
+          fi
+          install -m 700 -d "$HOME/.ssh"
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$HOME/.ssh/halopy_inventory"
+          chmod 600 "$HOME/.ssh/halopy_inventory"
+
+      - name: Collect deployed Python packages
+        run: |
+          ssh -F /dev/null \
+            -i "$HOME/.ssh/halopy_inventory" \
+            -o BatchMode=yes \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile=.github/production_known_hosts \
+            ubuntu@halopy.online \
+            > "$RUNNER_TEMP/halopy-production-inventory.txt"
+
+      - name: Submit snapshot to GitHub dependency graph
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python scripts/submit_production_inventory.py
+          "$RUNNER_TEMP/halopy-production-inventory.txt"
