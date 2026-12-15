@@ -87,7 +87,7 @@ See [installer/README.md](installer/README.md) for detailed installation instruc
 
 **Python Installation:**
 
-- **Windows**: Python is NOT included with Windows. Download and install Python 3.10+ from [python.org](https://www.python.org/downloads/). During installation, check "Add Python to PATH". `pip` is included automatically.
+- **Windows**: Python is NOT included with Windows. Download and install Python 3.11+ from [python.org](https://www.python.org/downloads/). During installation, check "Add Python to PATH". `pip` is included automatically.
 
 - **Linux**: Usually pre-installed. If not: `sudo apt install python3 python3-pip` (Debian/Ubuntu) or equivalent for your distribution.
 
@@ -107,7 +107,7 @@ python3 --version
 pip3 --version
 ```
 
-Both should show Python 3.10+ and pip version.
+Both should show Python 3.11+ and pip version.
 
 ### Starting HALOpy
 
@@ -127,7 +127,7 @@ python halo.py
 
 ## Requirements
 
-- Python 3.10+ (both 32-bit and 64-bit supported)
+- Python 3.11+ (both 32-bit and 64-bit supported)
 - Modern web browser
 
 ### Python Dependencies (installed via `pip install -r requirements.txt`)

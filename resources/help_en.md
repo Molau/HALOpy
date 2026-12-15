@@ -27,7 +27,7 @@ HALOpy runs as a web application in a current desktop browser (Firefox, Chrome, 
 
 **Prerequisites: Python Installation**
 
-* **Windows**: Python is NOT included with Windows. Download Python 3.10+ from [python.org](https://www.python.org/downloads/) and install it. During installation, check "Add Python to PATH". `pip` is included automatically.
+* **Windows**: Python is NOT included with Windows. Download Python 3.11+ from [python.org](https://www.python.org/downloads/) and install it. During installation, check "Add Python to PATH". `pip` is included automatically.
 * **Linux**: Usually pre-installed. If not: `sudo apt install python3 python3-pip` (Debian/Ubuntu) or equivalent for your distribution.
 * **macOS**: Pre-installed on macOS 10.15+, but you may want to install a newer version via [Homebrew](https://brew.sh): `brew install python3`
 

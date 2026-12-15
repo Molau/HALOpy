@@ -24,7 +24,7 @@ HALOpy läuft als Web-Anwendung im aktuellen Desktop-Browser (Firefox, Chrome, E
 
 **Voraussetzung: Python Installation**
 
-* **Windows**: Python ist NICHT in Windows enthalten. Laden Sie Python 3.10+ von [python.org](https://www.python.org/downloads/) herunter und installieren Sie es. Während der Installation aktivieren Sie "Add Python to PATH". `pip` wird automatisch mitinstalliert.
+* **Windows**: Python ist NICHT in Windows enthalten. Laden Sie Python 3.11+ von [python.org](https://www.python.org/downloads/) herunter und installieren Sie es. Während der Installation aktivieren Sie "Add Python to PATH". `pip` wird automatisch mitinstalliert.
 * **Linux**: Meist vorinstalliert. Falls nicht: `sudo apt install python3 python3-pip` (Debian/Ubuntu) oder entsprechendes Kommando für Ihre Distribution.
 * **macOS**: Vorinstalliert ab macOS 10.15+, aber Sie können eine neuere Version über [Homebrew](https://brew.sh) installieren: `brew install python3`
 
